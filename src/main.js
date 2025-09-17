@@ -21,7 +21,7 @@ ctx.canvas.height = ctx.canvas.clientHeight;
 function tickPhysic(dt) {
   ctx.canvas.width = ctx.canvas.clientWidth;
   ctx.canvas.height = ctx.canvas.clientHeight;
-  if (keyboard.isKeyPressed('KeyD')) {
+  if (keyboard.isKeypressed('KeyD')) {
     circle.update(dt);
   }
 }
