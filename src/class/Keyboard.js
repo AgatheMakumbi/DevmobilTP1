@@ -15,4 +15,16 @@ export default class Keyboard {
    isKeypressed(keyCode) {
      return this.keys.has(keyCode);
    }
+
+   /* onKeyPress( keyCode, callback) {
+      if (this.isKeypressed(keyCode)) { 
+
+      }
+
+} */
+
+  /*   onKeyRelease(callback) {
+
+    } */
+
 }

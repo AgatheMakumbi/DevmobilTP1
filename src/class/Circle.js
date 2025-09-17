@@ -20,4 +20,10 @@ export default class Circle {
     ctx.closePath();
   }
 
+  //codez une nouvelle méthode dans la classe Circle permettant de comparer le rayon du cercle avec celui d'un autre. (Comme d'habitude, cette méthode doit retourner un nombre négatif si le cercle this est plus petit que celui avec lequel on le compare, 0 s'il est de taille identique et un nombre positif s'il est plus grand.) 
+
+  compareRadius(otherCircle) {
+    return this.radius - otherCircle.radius;
+  }
+
 }
