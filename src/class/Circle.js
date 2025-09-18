@@ -7,6 +7,11 @@ export default class Circle {
     this.velocity = velocity;
   }
 
+  //fait un setter pour la velocité
+  setVelocity(velocity) {
+    this.velocity = velocity;
+  }
+
   update(dt) {
     this.position.x += dt * this.velocity.x;
     this.position.y += dt * this.velocity.y;

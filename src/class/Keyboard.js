@@ -6,8 +6,9 @@ export default class Keyboard {
       this.keys.add(e.code); // on utilise e.code pour avoir le nom de la touche
       console.log(this.keys);
     });
-    document.addEventListener('keydup', (e) => {
+    document.addEventListener('keyup', (e) => {
       this.keys.delete(e.code); 
+      
     });
 
    }
@@ -16,15 +17,4 @@ export default class Keyboard {
      return this.keys.has(keyCode);
    }
 
-   /* onKeyPress( keyCode, callback) {
-      if (this.isKeypressed(keyCode)) { 
-
-      }
-
-} */
-
-  /*   onKeyRelease(callback) {
-
-    } */
-
-}
+  }

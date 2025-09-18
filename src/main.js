@@ -4,8 +4,8 @@ import MainLoop from "mainloop.js";
 import CircleInFlatTorus from "./class/CircleInFlatTorus";
 
 const keyboard = new Keyboard();
-const canvas = document.querySelector('canvas');
-const ctx = canvas.getContext('2d');
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
 ctx.canvas.width = ctx.canvas.clientWidth;
 ctx.canvas.height = ctx.canvas.clientHeight;
 
@@ -30,11 +30,11 @@ function randomPosition() {
   };
 }
 
-// function qui génère une vitesse aléatoire
+// function qui génère une vitesse aléatoire proportionnelle au rayon
 function randomVelocity(scale = 0.5) {
-  return {  
-    x: (Math.random() - 0.5) * scale,
-    y: (Math.random() - 0.5) * scale
+  return {
+    x: (Math.random() - 0.5) * scale ,
+    y: (Math.random() - 0.5) * scale 
   };
 }
 
@@ -49,17 +49,16 @@ for (let i = 0; i < 300; i++) {
       radius: radius,
       color: randomColor(),
       velocity: {
-        x: velocity.x * radius / 10,
-        y: velocity.y * radius / 10
+        x: velocity.x * radius/ 20,
+        y: velocity.y * radius/ 20 ,
       },
       width: ctx.canvas.width,
-      height: ctx.canvas.height
+      height: ctx.canvas.height,
     })
   );
 }
 //Utilisez ensuite compareRadius pour faire un tri (méthode sort) du tableau des cercles après leur génération aléatoire.
 const sortedCircles = circles.sort((a, b) => a.compareRadius(b));
-
 
 /* const circle = new Circle({
   position: {x: 0, y: 0},
@@ -68,31 +67,71 @@ const sortedCircles = circles.sort((a, b) => a.compareRadius(b));
   velocity: {x: 1, y: 0.1}
 }); */
 
+const onKeyPress = (dt) => {
+  //WASD
+  if (keyboard.isKeypressed("KeyW")) {
+    
+    for (let i = 0; i < circles.length; i++) {
+      sortedCircles[i].setVelocity({x: 0, y: -1*sortedCircles[i].radius/50});
+      sortedCircles[i].update(dt);
+     
+    }
+  }
+  if (keyboard.isKeypressed("KeyS")) {
+    
+    for (let i = 0; i < circles.length; i++) {
+      sortedCircles[i].setVelocity({x: 0, y: 1 *sortedCircles[i].radius/50});
+      sortedCircles[i].update(dt);
+      
+    }
+  }
+  if (keyboard.isKeypressed("KeyA")) {
+    
+    for (let i = 0; i < circles.length; i++) {
+      sortedCircles[i].setVelocity({x: -1*sortedCircles[i].radius/50, y: 0});
+      sortedCircles[i].update(dt);
+      
+     
+    }
+  }
+  if (keyboard.isKeypressed("KeyD")) {
+    
+    for (let i = 0; i < circles.length; i++) {
+      sortedCircles[i].setVelocity({x: 1*sortedCircles[i].radius/50, y: 0}) ;
+      sortedCircles[i].update(dt);
+      
+    }
+  }
+};
 
-
+ const onKeyRelease = (dt) => {
+ 
+  if(keyboard.keys.size === 0) {
+   for (let i = 0; i < circles.length; i++) {
+      //sortedCircles[i].setVelocity(randomVelocity());
+      sortedCircles[i].update(dt);
+    }
+    }
+ }; 
 
 
 function tickPhysic(dt) {
   ctx.canvas.width = ctx.canvas.clientWidth;
   ctx.canvas.height = ctx.canvas.clientHeight;
-  if (keyboard.isKeypressed('KeyD')) {
-    for (let i = 0; i < circles.length; i++) {
-       sortedCircles[i].update(dt);
-      
-    }
-   
-  }
+  onKeyPress(dt);
+  //onKeyRelease(dt);
+ 
 }
 
 function tickRender() {
   for (let i = 0; i < circles.length; i++) {
-       sortedCircles[i].draw(ctx);
-      
-    }
-
+    sortedCircles[i].draw(ctx);
+  }
 }
 
+
 MainLoop
-  .setUpdate(tickPhysic) 
-  .setDraw(tickRender)
-  .start();
+.setUpdate(tickPhysic)
+.setDraw(tickRender)
+.start();
+

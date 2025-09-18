@@ -14,7 +14,7 @@ export default class CircleInFlatTorus extends Circle {
     if (this.position.x < 0) {
       this.position.x = this.width;
     } else if (this.position.x > this.width) {
-      this.position.x = this.width;
+      this.position.x = 0;
     }
 
     // Wrap vertical
